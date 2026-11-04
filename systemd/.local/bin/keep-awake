@@ -1,0 +1,66 @@
+#!/bin/bash
+set -euo pipefail
+
+if [[ $# != 1 ]]; then
+    echo "Usage: keep-awake {on|off|toggle|status|--waybar}" >&2
+    exit 2
+fi
+
+action=$1
+case "$action" in
+    on|off|toggle|status|--waybar) ;;
+    *)
+        echo "Usage: keep-awake {on|off|toggle|status|--waybar}" >&2
+        exit 2
+        ;;
+esac
+
+fail() {
+    echo "keep-awake: $1" >&2
+    if [[ "$action" == --waybar ]]; then
+        printf '%s\n' '{"text":"!","class":"error","tooltip":"Keep awake unavailable. Run keep-awake status for details."}'
+    fi
+    exit 1
+}
+
+read_state() {
+    local state
+    state=$(systemctl --user show --property=ActiveState --value keep-awake.service) || return 1
+    case "$state" in
+        active) echo on ;;
+        inactive) echo off ;;
+        *)
+            echo "keep-awake: unexpected service state: $state (see journalctl --user -u keep-awake.service)." >&2
+            return 1
+            ;;
+    esac
+}
+
+if [[ "$action" == toggle ]]; then
+    state=$(read_state) || fail "Could not read service state."
+    if [[ "$state" == on ]]; then
+        action=off
+    else
+        action=on
+    fi
+fi
+
+case "$action" in
+    on) systemctl --user start keep-awake.service || fail "Could not enable keep awake." ;;
+    off) systemctl --user stop keep-awake.service || fail "Could not disable keep awake." ;;
+esac
+
+state=$(read_state) || fail "Could not read service state. Is keep-awake.service installed?"
+if [[ "$action" == on || "$action" == off ]]; then
+    [[ "$state" == "$action" ]] || fail "Service did not reach the requested state."
+fi
+
+if [[ "$action" == --waybar ]]; then
+    if [[ "$state" == on ]]; then
+        printf '%s\n' '{"text":"\u2615","class":"on","tooltip":"Keep awake ON: idle blanking, locking and sleep blocked.\nLid-close sleep and critical-battery protection remain enabled.\nClick to restore normal idle behavior."}'
+    else
+        printf '%s\n' '{"text":"\u2615","class":"off","tooltip":"Keep awake OFF: normal idle blanking, locking and sleep.\nClick to keep this session awake."}'
+    fi
+else
+    echo "$state"
+fi
