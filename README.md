@@ -69,6 +69,40 @@ ansible-vault encrypt vars/secrets.yml
 ansible-vault edit vars/secrets.yml
 ```
 
+## Keep awake
+
+Click the coffee cup beside Waybar's notification icon to toggle keep-awake
+mode. A yellow background means it is enabled. The terminal controls the same
+state (Waybar updates within two seconds):
+
+```bash
+keep-awake on
+keep-awake off
+keep-awake toggle
+keep-awake status
+```
+
+While enabled, a systemd idle inhibitor prevents hypridle's automatic screen
+blanking, locking and suspend-then-hibernate on both AC and battery. Lid-close
+sleep, manual locking/sleep and critical-battery hibernation remain available.
+This keeps the session unlocked: only enable it in a trusted environment.
+It resets to off when the graphical session ends or the machine reboots.
+
+The command and service belong to the `systemd` Stow package; the bar belongs
+to `waybar`. On a new machine, deploy from the repository root:
+
+```bash
+stow --ignore='^etc$' -t "$HOME" systemd waybar hyprland
+systemctl --user daemon-reload
+systemctl --user restart hypridle.service
+```
+
+Reload/restart Waybar after deploying its configuration. Do not enable
+`keep-awake.service` at boot; `keep-awake on` starts it only when needed.
+The `systemd/etc` files are system-level settings, not home-directory dotfiles.
+Service errors can be inspected with
+`journalctl --user -u keep-awake.service`.
+
 ## License
 
 Personal configuration repository. Fork and adapt as needed.

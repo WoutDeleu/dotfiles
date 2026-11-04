@@ -63,7 +63,7 @@
 
     "group/ctrl": {
         "orientation": "horizontal",
-        "modules": ["custom/notifications", "custom/power"]
+        "modules": ["custom/keep-awake", "custom/notifications", "custom/power"]
     },
 
     // ── Left ─────────────────────────────────────────────────────────────────
@@ -234,6 +234,14 @@
         },
         "tooltip": true,
         "tooltip-format": "{capacity}%\n{timeTo}\n{power}W"
+    },
+
+    "custom/keep-awake": {
+        "exec": "~/.local/bin/keep-awake --waybar",
+        "return-type": "json",
+        "interval": 2,
+        "on-click": "~/.local/bin/keep-awake toggle",
+        "tooltip": true
     },
 
     "custom/notifications": {

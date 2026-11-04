@@ -323,6 +323,21 @@ highlight#wireplumber-slider {
     color: @teal;
 }
 
+#custom-keep-awake {
+    color: @subtext;
+    padding: 0 8px;
+}
+
+#custom-keep-awake.on {
+    color: @bg;
+    background-color: @warning;
+    border-radius: 8px;
+}
+
+#custom-keep-awake.error {
+    color: @critical;
+}
+
 #custom-notifications {
     color: @fg;
     padding: 0 6px;
