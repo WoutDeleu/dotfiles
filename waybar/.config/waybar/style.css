@@ -44,6 +44,7 @@ window#waybar {
 #cal,
 #wx,
 #perf,
+#connections,
 #indicators,
 #volume,
 #ctrl,
@@ -67,6 +68,13 @@ window#waybar {
 #cal   { border-bottom-color: @accent; }
 #wx    { border-bottom-color: @teal; }
 #perf  { border-bottom-color: @warning; }
+#connections { border-bottom-color: @teal; }
+#connections.empty {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
 #indicators { border-bottom-color: @green; }
 #volume     { border-bottom-color: @mauve; }
 #ctrl  { border-bottom-color: @subtext; }
@@ -187,6 +195,20 @@ window#waybar {
     padding: 0 8px;
 }
 
+#custom-docker {
+    color: @teal;
+    padding: 0 8px;
+}
+
+#custom-docker.error {
+    color: @critical;
+}
+
+#custom-docker:hover {
+    background-color: @bg-hover;
+    border-radius: 8px;
+}
+
 #custom-performance {
     color: @mauve;
     padding: 0 8px;
@@ -205,11 +227,13 @@ window#waybar {
     color: @critical;
 }
 
+#custom-ts,
 #custom-f5 {
     padding: 0 6px;
     color: @muted;
 }
 
+#custom-ts.connected,
 #custom-f5.connected {
     color: @green;
 }

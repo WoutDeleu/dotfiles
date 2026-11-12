@@ -42,6 +42,14 @@ case "$1" in
 esac
 """)
         systemctl.chmod(0o755)
+        self.signals = directory / "signals"
+        self.env["TEST_SIGNALS"] = str(self.signals)
+        pkill = directory / "pkill"
+        pkill.write_text("""#!/bin/bash
+echo "$*" >> "$TEST_SIGNALS"
+exit "${TEST_PKILL_STATUS:-0}"
+""")
+        pkill.chmod(0o755)
 
     def run_command(self, *args):
         return subprocess.run(["bash", str(COMMAND), *args], env=self.env,
@@ -49,6 +57,27 @@ esac
 
     def test_command_is_available(self):
         self.assertTrue(COMMAND.is_file(), "keep-awake command is missing")
+
+    def test_changes_refresh_waybar_immediately(self):
+        for action in ("on", "off", "toggle"):
+            with self.subTest(action=action):
+                self.signals.unlink(missing_ok=True)
+                result = self.run_command(action)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(self.signals.read_text(),
+                                 "-RTMIN+4 -x waybar\n")
+
+    def test_status_checks_do_not_signal_waybar(self):
+        for action in ("status", "--waybar"):
+            with self.subTest(action=action):
+                self.run_command(action)
+                self.assertFalse(self.signals.exists())
+
+    def test_missing_waybar_does_not_fail_state_change(self):
+        self.env["TEST_PKILL_STATUS"] = "1"
+        result = self.run_command("on")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "on")
 
     def test_status_tracks_service_without_changing_it(self):
         for state, expected in (("inactive", "off"), ("active", "on")):
@@ -83,7 +112,7 @@ esac
             data = json.loads(result.stdout)
             self.assertEqual(data["class"], expected)
             self.assertTrue(data["text"])
-            self.assertIn("Keep awake", data["tooltip"])
+            self.assertEqual(data["tooltip"], f"Keep awake {expected.upper()}")
 
     def test_invalid_arguments_do_not_change_state(self):
         for args in (("invalid",), ("on", "extra"), ()):

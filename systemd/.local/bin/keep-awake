@@ -53,13 +53,14 @@ esac
 state=$(read_state) || fail "Could not read service state. Is keep-awake.service installed?"
 if [[ "$action" == on || "$action" == off ]]; then
     [[ "$state" == "$action" ]] || fail "Service did not reach the requested state."
+    pkill -RTMIN+4 -x waybar || true
 fi
 
 if [[ "$action" == --waybar ]]; then
     if [[ "$state" == on ]]; then
-        printf '%s\n' '{"text":"\u2615","class":"on","tooltip":"Keep awake ON: idle blanking, locking and sleep blocked.\nLid-close sleep and critical-battery protection remain enabled.\nClick to restore normal idle behavior."}'
+        printf '%s\n' '{"text":"\u2615","class":"on","tooltip":"Keep awake ON"}'
     else
-        printf '%s\n' '{"text":"\u2615","class":"off","tooltip":"Keep awake OFF: normal idle blanking, locking and sleep.\nClick to keep this session awake."}'
+        printf '%s\n' '{"text":"\u2615","class":"off","tooltip":"Keep awake OFF"}'
     fi
 else
     echo "$state"

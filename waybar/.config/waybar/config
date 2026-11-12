@@ -18,6 +18,7 @@
     ],
 
     "modules-right": [
+        "group/connections",
         "group/perf",
         "group/indicators",
         "group/volume",
@@ -51,9 +52,14 @@
         "modules": ["custom/cpu", "custom/ram"]
     },
 
+    "group/connections": {
+        "orientation": "horizontal",
+        "modules": ["custom/docker", "custom/ts", "custom/f5"]
+    },
+
     "group/indicators": {
         "orientation": "horizontal",
-        "modules": ["custom/ts", "custom/f5", "network", "bluetooth", "backlight", "power-profiles-daemon", "battery"]
+        "modules": ["network", "bluetooth", "backlight", "power-profiles-daemon", "battery"]
     },
 
     "group/volume": {
@@ -63,7 +69,7 @@
 
     "group/ctrl": {
         "orientation": "horizontal",
-        "modules": ["custom/keep-awake", "custom/notifications", "custom/power"]
+        "modules": ["custom/notifications", "custom/keep-awake", "custom/power"]
     },
 
     // ── Left ─────────────────────────────────────────────────────────────────
@@ -163,6 +169,16 @@
        "on-click": "~/.config/waybar/scripts/toggle-float.sh btop-float kitty --class btop-float btop"
     },
 
+    "custom/docker": {
+        "exec": "~/.config/waybar/scripts/docker-status.py",
+        "return-type": "json",
+        "interval": 5,
+        "format": "{}",
+        "hide-empty-text": true,
+        "tooltip": true,
+        "on-click": "~/.config/waybar/scripts/toggle-float.sh lazydocker-float kitty --class lazydocker-float lazydocker"
+    },
+
     "backlight": {
         "device": "amdgpu_bl1",
         "format": "<span size='large'>{icon}</span>",
@@ -240,6 +256,7 @@
         "exec": "~/.local/bin/keep-awake --waybar",
         "return-type": "json",
         "interval": 2,
+        "signal": 4,
         "on-click": "~/.local/bin/keep-awake toggle",
         "tooltip": true
     },
@@ -262,6 +279,7 @@
             "stopped": ""
         },
         "return-type": "json",
+        "hide-empty-text": true,
         "on-click": "~/.config/waybar/scripts/toggle-float.sh tsui-float kitty --class tsui-float tsui",
         "on-click-right": "exec ~/.config/waybar/scripts/tailscale.sh --toggle"
     },
@@ -275,6 +293,7 @@
             "stopped": ""
         },
         "return-type": "json",
+        "hide-empty-text": true,
         "on-click": "~/.config/waybar/scripts/f5fpc.sh --popup",
         "on-click-right": "exec ~/.config/waybar/scripts/f5fpc.sh --toggle"
     },

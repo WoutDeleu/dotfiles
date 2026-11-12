@@ -1,6 +1,24 @@
 -- Waybar Floating Window Rules
 hl.window_rule({
     match = {
+        class = "lazydocker-float",
+    },
+    float = true,
+})
+hl.window_rule({
+    match = {
+        class = "lazydocker-float",
+    },
+    size = "1000 650",
+})
+hl.window_rule({
+    match = {
+        class = "lazydocker-float",
+    },
+    center = true,
+})
+hl.window_rule({
+    match = {
         class = "btop-float",
     },
     float = true,

@@ -73,7 +73,7 @@ ansible-vault edit vars/secrets.yml
 
 Click the coffee cup beside Waybar's notification icon to toggle keep-awake
 mode. A yellow background means it is enabled. The terminal controls the same
-state (Waybar updates within two seconds):
+state, and Waybar updates immediately:
 
 ```bash
 keep-awake on
@@ -102,6 +102,28 @@ Reload/restart Waybar after deploying its configuration. Do not enable
 The `systemd/etc` files are system-level settings, not home-directory dotfiles.
 Service errors can be inspected with
 `journalctl --user -u keep-awake.service`.
+
+## Docker and VPNs in Waybar
+
+The blue connections island sits immediately left of CPU/RAM, with Docker
+first, then Tailscale and F5 VPN. The Docker icon shows the running-container count.
+Hover for container names/status and stopped/paused counts. It refreshes every
+five seconds and hides when the Docker daemon is unavailable, but remains
+visible with `0` when the daemon is running without containers. Connection
+errors (such as missing Docker group permissions) show a red warning with details.
+
+VPN icons appear only while connected and retain their existing hover details,
+left-click tools and right-click connection controls. The shared island has no
+background or border when Docker and both VPNs are inactive.
+
+Click to toggle lazydocker in a centered floating Kitty window. Like the other
+bar tools, opening it closes any other terminal popup. This requires `docker`,
+`lazydocker`, `kitty`, and `python3`, plus Docker access without sudo (see
+`SETUP_LOG.md` for installation and Docker group setup). It uses the current
+Docker CLI context, including rootless Docker.
+
+Deploy the `waybar` and `hyprland` Stow packages, then reload Hyprland and
+restart Waybar to pick up the new module and floating-window rules.
 
 ## License
 
