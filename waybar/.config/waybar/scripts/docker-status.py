@@ -28,7 +28,11 @@ except subprocess.TimeoutExpired:
 
 if result.returncode:
     message = result.stderr.strip() or f"Docker exited with status {result.returncode}"
-    if "cannot connect to the docker daemon" in message.lower():
+    lower_message = message.lower()
+    if "cannot connect to the docker daemon" in lower_message or (
+        "failed to connect to the docker api" in lower_message
+        and "connect: no such file or directory" in lower_message
+    ):
         emit("", "Docker daemon is unavailable", "inactive")
     else:
         error(message)

@@ -71,6 +71,16 @@ cat "$TEST_CONTAINERS"
         self.assertEqual(data["text"], "")
         self.assertEqual(data["class"], "inactive")
 
+    def test_new_cli_offline_error_hides_icon(self):
+        self.env["TEST_ERROR"] = (
+            "failed to connect to the docker API at unix:///var/run/docker.sock; "
+            "check if the path is correct and if the daemon is running: "
+            "dial unix /var/run/docker.sock: connect: no such file or directory"
+        )
+        data, _ = self.status()
+        self.assertEqual(data["text"], "")
+        self.assertEqual(data["class"], "inactive")
+
     def test_permission_errors_are_visible_and_logged(self):
         self.env["TEST_ERROR"] = "permission denied while connecting to Docker"
         data, stderr = self.status()

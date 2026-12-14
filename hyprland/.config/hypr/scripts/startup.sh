@@ -29,7 +29,7 @@ hyprctl dispatch 'hl.dsp.exec_cmd("[workspace 8 silent] spotifast")'
 # Helium may reuse an existing process and ignore the exec workspace rule.
 # Track the new window so existing browser windows stay on their workspaces.
 browser_windows=$(hyprctl clients -j | jq '[.[].address]') || exit 1
-hyprctl dispatch 'hl.dsp.exec_cmd("[workspace special:magic silent] helium-browser --profile-directory=Default --new-window https://sporza.be/ https://www.vrt.be/vrtnws/ https://badvla.tournamentsoftware.com/")' || exit 1
+hyprctl dispatch 'hl.dsp.exec_cmd("[workspace special:magic silent] helium-browser --profile-directory=Default --new-window https://sporza.be/ https://www.vrt.be/vrtnws/ https://badvla.tournamentsoftware.com/ https://www.google.com/finance/")' || exit 1
 browser_window=""
 for ((attempt = 0; attempt < 100; attempt++)); do
     browser_window=$(hyprctl clients -j | jq -r --argjson existing "$browser_windows" '
