@@ -1,0 +1,23 @@
+[core]
+        sshCommand = ssh -i ~/.ssh/github -o IdentitiesOnly=yes
+[user]
+	name = WoutDeleu
+	email = WoutDeleu@users.noreply.github.com
+	signingkey = /home/woutd/.ssh/github-signing.pub
+[merge]
+	tool = nvimdiff
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[push]
+	autoSetupRemote = true
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+
+[includeIf "gitdir:~/dev/vrt/"]
+	path = ~/dev/vrt/git.inc

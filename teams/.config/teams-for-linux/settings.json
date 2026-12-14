@@ -1,0 +1,25 @@
+{
+	"app": {
+		"profiles": {
+			"list": [
+				{
+					"id": "1e3e986a-9c5a-4f5b-99a0-53b5519c0b9a",
+					"name": "VRT",
+					"partition": "persist:teams-4-linux",
+					"avatarColor": "hsl(115, 65%, 45%)",
+					"avatarInitials": "MA",
+					"disableNotifications": false,
+					"muted": false,
+					"pinned": false
+				}
+			],
+			"activeId": "1e3e986a-9c5a-4f5b-99a0-53b5519c0b9a"
+		},
+		"partitions": [
+			{
+				"name": "persist:teams-4-linux",
+				"zoomLevel": 0.75
+			}
+		]
+	}
+}
