@@ -1,9 +1,0 @@
-[Unit]
-Description=Keep the desktop awake by inhibiting idle actions
-Requisite=graphical-session.target
-After=graphical-session.target
-PartOf=graphical-session.target
-
-[Service]
-Type=exec
-ExecStart=/usr/bin/systemd-inhibit --what=idle --mode=block --who=keep-awake "--why=Keep the screen and AI work session awake" /usr/bin/sleep infinity
